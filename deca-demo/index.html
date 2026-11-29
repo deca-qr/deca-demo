@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conoce DeCA QR, compara los planes propuestos y prueba un documento de transporte ficticio con PDF y QR.">
+  <title>DeCA QR · Documentos de transporte</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script defer src="./app.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="./"><i aria-hidden="true"><b></b><b></b><b></b></i>DeCA QR</a>
+    <nav class="nav-actions" aria-label="Navegación principal"><a class="nav-link" href="./#planes">Planes</a><a class="nav-link nav-demo" href="./#demo">Probar demo</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section id="issue">
+      <div class="commercial-hero">
+        <div class="hero-intro"><p class="eyebrow">DOCUMENTACIÓN DE TRANSPORTE</p><h1>Tu DeCA, del despacho al móvil.</h1><p class="intro">Prepara el documento de control, compártelo con el conductor y consulta la emisión desde el QR.</p><div class="hero-actions"><a class="primary" href="#demo">Probar demo</a><a class="secondary" href="#planes">Ver planes</a></div><p class="hint">Demo gratuita, sin registro y con datos ficticios.</p></div>
+        <div class="hero-visual" aria-hidden="true"><div class="hero-document"><div class="paper-top"><strong>DeCA QR</strong><small>DOCUMENTO DE CONTROL</small></div><h2>Madrid<br>Valencia</h2><div class="hero-document-details"><span>Mercancía</span><strong>12 palés · 2.400 kg</strong></div><div class="hero-document-details"><span>Vehículo</span><strong>0000 XXX</strong></div><div class="hero-stamp"><span class="hero-dot"></span> Emisión de ejemplo</div></div></div>
+      </div>
+      <section id="planes" class="commercial-section" aria-labelledby="plans-title">
+        <h2 id="plans-title">Planes</h2><p class="section-intro">La demo ya está disponible. Los planes comerciales y sus precios están por definir.</p>
+        <div class="plan-grid">
+          <article class="card plan available"><h3>Demo</h3><p class="price">Gratis</p><p>Para conocer el flujo antes de usar datos reales.</p><ul><li>PDF y QR descargables</li><li>Consulta de estados simulados</li><li>Comparación de una copia del PDF</li></ul><a class="primary" href="#demo">Probar demo</a></article>
+          <article class="card plan"><h3>Equipo</h3><p class="price planned">Precio por definir</p><p>Propuesta para empresas que emiten documentos a diario.</p><ul><li>Directorio de vehículos y transportistas</li><li>Usuarios por empresa</li><li>Historial de emisiones y correcciones</li></ul></article>
+          <article class="card plan"><h3>Integración</h3><p class="price planned">Precio por definir</p><p>Propuesta para integrar la emisión con el sistema de transporte de la empresa.</p><ul><li>Importación de órdenes</li><li>Conexión futura con ERP o TMS</li><li>Seguimiento de emisiones desde el sistema de origen</li></ul></article>
+        </div>
+      </section>
+      <section id="demo" class="commercial-section" aria-labelledby="demo-title">
+      <h2 id="demo-title">Prueba el recorrido completo</h2><p class="section-intro">Elige un transporte, genera el PDF y escanea el QR con tu móvil para abrir la consulta de ejemplo.</p>
+      <div class="columns">
+        <section class="card editor"><div class="title-row"><h2>Datos del transporte</h2><span class="tag">Datos ficticios</span></div>
+          <form id="issue-form">
+            <label for="sample">Transporte de ejemplo</label><select id="sample"><option value="1">Madrid → Valencia</option><option value="2">Zaragoza → Barcelona</option></select>
+            <dl class="fields" id="sample-fields"></dl>
+            <div style="margin-bottom: 16px"><label for="demo-status">Estado que quieres simular</label><select id="demo-status"><option value="V">Vigente</option><option value="S">Sustituido</option><option value="R">Revocado</option></select></div>
+            <button class="primary" type="submit">Generar PDF con QR</button>
+            <p class="hint">Documento de demostración sin validez oficial.</p>
+          </form>
+        </section>
+        <section class="stage" aria-labelledby="preview-title"><div class="stage-head"><h2 id="preview-title">Vista previa</h2><span>A4 · PDF</span></div>
+          <div class="paper" aria-hidden="true"><div class="paper-top"><strong>DeCA QR</strong><small>DEMOSTRACIÓN</small></div><h3>Documento<br>de transporte.</h3><div class="paper-fields" id="paper-fields"></div><div class="paper-bottom"><div class="paper-qr" id="preview-qr"></div><span>Consulta digital<br>de la emisión</span></div></div>
+        </section>
+      </div>
+      </section>
+    </section>
+    <section id="verify" hidden>
+      <div class="hero result-hero"><p class="eyebrow">CONSULTA DIGITAL</p><h1>Verificar emisión.</h1><p id="record-description"></p></div>
+      <div class="columns"><section class="card"><div class="title-row"><h2>Documento emitido</h2><span id="record-status" class="tag">Vigente</span></div>
+        <dl class="fields" id="record-fields"></dl>
+        <button id="pdf" class="primary" type="button">Descargar PDF</button>
+        <div class="verification"><h3>Comprobar una copia</h3><p>Selecciona el PDF para compararlo con la emisión de esta demo.</p><label for="upload">Copia digital del PDF</label><input type="file" id="upload" accept="application/pdf,.pdf"><p class="hint" id="check" role="status"></p></div>
+      </section><section class="card qr-card"><h2>Código QR</h2><p>Abre esta consulta desde otro dispositivo.</p><div class="scan-area"><canvas id="qr" role="img" aria-label="Código QR de consulta"></canvas></div><div class="qr-actions"><button type="button" id="save-qr" class="secondary">Guardar QR</button><button type="button" id="copy" class="secondary">Copiar enlace</button></div><p class="hint" id="copy-status" role="status"></p><p class="hint" id="local-warning" hidden>En local, el móvil no puede abrir la dirección de este navegador. Usa la URL HTTPS publicada en GitHub Pages para compartirlo.</p></section></div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <footer><span>DeCA QR</span><span>Prototipo web · Solo datos de demostración</span></footer>
+  </main>
+</body>
+</html>
